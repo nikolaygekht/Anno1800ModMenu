@@ -5,6 +5,7 @@
 #include "../Directories/ImGui/imgui_impl_dx12.h"
 #include "../Directories/ImGui/imgui_impl_win32.h"
 #include "../Directories/Menu/Menu.h"
+#include "../Directories/Menu/KeyboardFilter.h"
 
 Menu menu = Menu();
 
@@ -53,6 +54,14 @@ LRESULT APIENTRY WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 		if (menu.isItemHovered) {
 			return true;
 		}
+	}
+
+	// Keys the menu consumes (item search letters, text fields) must not fire game hotkeys.
+	// Called even when the menu is hidden, so a release whose press was hidden stays hidden.
+	if (KeyboardFilter::ShouldBlock(uMsg, wParam, lParam,
+			ShowMenu && menu.captureSearchKeys, ShowMenu && menu.captureAllKeys)) {
+		// WM_INPUT still needs DefWindowProc so the system frees the raw input data.
+		return uMsg == WM_INPUT ? DefWindowProc(hwnd, uMsg, wParam, lParam) : 0;
 	}
 
 	if (uMsg == WM_SIZE) {
