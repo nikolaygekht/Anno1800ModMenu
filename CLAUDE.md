@@ -25,7 +25,7 @@ Output goes to `Build\`:
 
 The proxy DLL is `bink2w64.dll` (switched from `TextShaping.dll` — the game stopped importing it after an update, and `version.dll` is a Windows Known DLL and cannot be proxied from the app directory).
 
-`bink2w64.dll` (RAD Bink video codec) is already in `Bin\Win64\`. The proxy forwards all 80 of its exports to `bink2w64_real.dll` (the renamed original).
+`bink2w64.dll` (RAD Bink video codec) is already in `Bin\Win64\`. The proxy forwards all 79 of its exports to `bink2w64_real.dll` (the renamed original).
 
 Deploy steps (once, to set up):
 
